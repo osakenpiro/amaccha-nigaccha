@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あまっちゃ／にがっちゃ — 甘さを選べる抹茶</title>
+<meta property="og:title" content="あまっちゃ／にがっちゃ — 甘さを選べる抹茶">
+<meta property="og:description" content="甘いか苦いか分からない、を終わらせる。甘さを0〜1で選ぶ抹茶。#全人類UX改善">
+<meta property="og:url" content="https://osakenpiro.github.io/amaccha-nigaccha/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --osk-void:#0a0a0f; --osk-void-deep:#06060a; --osk-surface:#15141a; --osk-surface-hi:#1c1a23;
+  --osk-gold:#d4a853; --osk-gold-soft:rgba(212,168,83,0.12); --osk-gold-edge:rgba(212,168,83,0.45);
+  --osk-matcha:#6f8f3f;
+  --osk-fg-1:#e8e0d0; --osk-fg-2:#b8b0a0; --osk-fg-3:#807868; --osk-dim:#5a5448;
+  --osk-border:rgba(200,184,160,0.06); --osk-border-hover:rgba(212,168,83,0.20);
+  --osk-font-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic Medium","Yu Gothic",system-ui,sans-serif;
+  --osk-font-serif:"Cormorant Garamond","Times New Roman","游明朝体","Yu Mincho","Hiragino Mincho ProN",serif;
+  --osk-font-mono:"JetBrains Mono","SF Mono","Menlo","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--osk-void);color:var(--osk-fg-1);font-family:var(--osk-font-sans);line-height:1.7;letter-spacing:0.01em;-webkit-font-smoothing:antialiased;}
+body{background:radial-gradient(ellipse at 50% -10%,var(--osk-surface) 0%,var(--osk-void) 55%,var(--osk-void-deep) 100%);min-height:100vh;}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px;}
+.caption{font-family:var(--osk-font-serif);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--osk-dim);}
+section{padding:56px 0;border-bottom:1px solid var(--osk-border);}
+.hero{padding:88px 0 64px;text-align:center;}
+.hero h1{font-family:var(--osk-font-serif);font-style:italic;font-weight:300;line-height:1.05;letter-spacing:0.03em;font-size:3.2rem;margin:18px 0 14px;color:var(--osk-fg-1);}
+.hero .sub{color:var(--osk-fg-2);font-size:1.05rem;max-width:30ch;margin:0 auto;}
+h2{font-family:var(--osk-font-serif);font-style:italic;font-weight:400;font-size:1.7rem;letter-spacing:0.02em;color:var(--osk-gold);margin-bottom:24px;}
+.aru{display:flex;gap:14px;align-items:flex-start;padding:16px 0;color:var(--osk-fg-2);font-size:1rem;}
+.aru .q{font-family:var(--osk-font-serif);font-style:italic;color:var(--osk-gold);font-size:1.3rem;line-height:1;flex:none;width:22px;}
+.card{background:var(--osk-surface);border:1px solid var(--osk-border);border-radius:14px;padding:28px 24px;}
+.pname{font-family:var(--osk-font-serif);font-style:italic;font-weight:400;font-size:2.1rem;text-align:center;line-height:1.1;transition:color .2s ease;}
+.pread{font-family:var(--osk-font-mono);font-size:0.72rem;letter-spacing:0.12em;text-align:center;color:var(--osk-fg-3);margin-top:6px;}
+.meter{margin-top:14px;}
+.meter .lab{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--osk-fg-3);margin-bottom:5px;}
+.bar{height:7px;background:#211f28;border-radius:4px;overflow:hidden;}
+.bar > i{display:block;height:100%;transition:width .2s ease;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--osk-matcha),var(--osk-gold));outline:none;margin:8px 0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--osk-fg-1);border:2px solid var(--osk-gold);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--osk-fg-1);border:2px solid var(--osk-gold);cursor:pointer;}
+.recipe{margin-top:20px;border-top:1px solid var(--osk-border);padding-top:16px;}
+.recipe .row{display:flex;justify-content:space-between;font-size:0.92rem;padding:4px 0;color:var(--osk-fg-2);}
+.recipe .row b{font-weight:500;color:var(--osk-fg-1);}
+.ii{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.ii .box{background:var(--osk-surface);border:1px solid var(--osk-border);border-radius:12px;padding:20px;}
+.ii .box .t{font-family:var(--osk-font-serif);font-style:italic;font-size:1.2rem;color:var(--osk-gold);margin-bottom:6px;}
+.ii .box .d{font-size:0.92rem;color:var(--osk-fg-2);}
+.share{text-align:center;}
+.btn{display:inline-block;font-family:var(--osk-font-sans);font-size:0.95rem;letter-spacing:0.04em;color:var(--osk-fg-1);background:transparent;border:1px solid var(--osk-gold-edge);border-radius:10px;padding:13px 30px;cursor:pointer;transition:background .15s ease,color .15s ease;}
+.btn:hover{background:var(--osk-gold-soft);color:var(--osk-gold);}
+footer{padding:40px 0 64px;text-align:center;}
+footer .c{font-family:var(--osk-font-serif);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--osk-dim);}
+.float-tag{font-family:var(--osk-font-mono);color:var(--osk-gold);}
+@media(max-width:520px){.hero h1{font-size:2.4rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="caption">Boolean → Float ／ 全人類UX改善</div>
+    <h1>あまっちゃ／にがっちゃ</h1>
+    <p class="sub">甘いか、苦いか。<br>その二択を、やめる抹茶。</p>
+  </div>
+
+  <section>
+    <h2>こんな経験、ない？</h2>
+    <div class="aru"><span class="q">“</span><span>抹茶、気になるけど…甘いのか苦いのか分からなくて、結局たのめない。</span></div>
+    <div class="aru"><span class="q">“</span><span>点てると粉っぽくて、舌にざらつきが残る。</span></div>
+    <div class="aru"><span class="q">“</span><span>コーヒーは濃さを選べるのに、抹茶はいつも“おまかせ”しかない。</span></div>
+  </section>
+
+  <section>
+    <h2>甘さを、選ぶ。</h2>
+    <div class="card">
+      <div class="pname" id="pname">中庸</div>
+      <div class="pread" id="pread">SWEETNESS FLOAT 0.50</div>
+      <input type="range" min="0" max="1" step="0.05" value="0.5" id="sweet" aria-label="甘さFloat">
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;letter-spacing:0.1em;color:var(--osk-dim);font-family:var(--osk-font-mono);">
+        <span>にがっちゃ 0.0</span><span>1.0 あまっちゃ</span>
+      </div>
+      <div class="meter">
+        <div class="lab"><span>甘み</span><span id="spct">50%</span></div>
+        <div class="bar"><i id="sbar" style="width:50%;background:var(--osk-gold);"></i></div>
+      </div>
+      <div class="meter">
+        <div class="lab"><span>苦み</span><span id="bpct">58%</span></div>
+        <div class="bar"><i id="bbar" style="width:58%;background:var(--osk-matcha);"></i></div>
+      </div>
+      <div class="recipe">
+        <div class="row"><span>抹茶</span><b id="r-m">2g</b></div>
+        <div class="row"><span>湯温</span><b id="r-t">75℃</b></div>
+        <div class="row"><span>湯量</span><b id="r-w">70ml</b></div>
+        <div class="row"><span>甘味料</span><b id="r-s">和三盆 小さじ½</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>いいところ</h2>
+    <div class="ii">
+      <div class="box"><div class="t">味が読める</div><div class="d">買う前に甘み・苦みが数字で分かる。もう“はずれ”を引かない。</div></div>
+      <div class="box"><div class="t">自分の甘さ</div><div class="d">その日の気分で 0〜1 を選ぶ。あなた専用の一杯になる。</div></div>
+      <div class="box"><div class="t">粉っぽくない</div><div class="d">微粒子化と点て方で、舌のざらつきを消す。</div></div>
+      <div class="box"><div class="t">コーヒーの、対</div><div class="d">朝のコーヒー、昼のにがっちゃ、夜のあまっちゃ。</div></div>
+    </div>
+  </section>
+
+  <section class="share">
+    <h2>この“あったらいいな”、広める。</h2>
+    <p class="sub" style="color:var(--osk-fg-2);margin:0 auto 22px;">あなたの一杯は <span class="float-tag" id="share-float">Float 0.50・中庸</span></p>
+    <button class="btn" id="shareBtn">Xでシェアする</button>
+  </section>
+
+  <footer>
+    <div class="c">osakenpiro ／ Visionium ／ #全人類UX改善</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY='amaccha-nigaccha-float';
+  var R=[
+    {n:'にがっちゃ極',m:'2.5g',t:'85℃',w:'60ml',s:'甘味料なし'},
+    {n:'にがっちゃ',m:'2g',t:'80℃',w:'70ml',s:'オリゴ糖 小さじ¼'},
+    {n:'中庸',m:'2g',t:'75℃',w:'70ml',s:'和三盆 小さじ½'},
+    {n:'あまっちゃ',m:'1.5g',t:'70℃',w:'80ml',s:'和三盆 小さじ1＋はちみつ少'},
+    {n:'あまっちゃ極',m:'1.5g',t:'70℃',w:'90ml(ミルク可)',s:'はちみつ 小さじ2＋ミルク'}
+  ];
+  var M=[111,143,63], G=[212,168,83];
+  function lerp(f){var c=M.map(function(m,i){return Math.round(m+(G[i]-m)*f);});return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
+  function label(f){if(f<0.12)return'にがっちゃ極';if(f<0.38)return'にがっちゃ';if(f<0.62)return'中庸';if(f<0.88)return'あまっちゃ';return'あまっちゃ極';}
+  var el=function(id){return document.getElementById(id);};
+  function upd(){
+    var f=parseFloat(el('sweet').value);
+    var sweet=Math.round(f*100), bitter=Math.round((0.15+(1-f)*0.85)*100), col=lerp(f);
+    el('pname').textContent=label(f); el('pname').style.color=col;
+    el('pread').textContent='SWEETNESS FLOAT '+f.toFixed(2);
+    el('spct').textContent=sweet+'%'; el('bpct').textContent=bitter+'%';
+    el('sbar').style.width=sweet+'%'; el('bbar').style.width=bitter+'%';
+    var r=R[Math.round(f*4)];
+    el('r-m').textContent=r.m; el('r-t').textContent=r.t; el('r-w').textContent=r.w; el('r-s').textContent=r.s;
+    el('share-float').textContent='Float '+f.toFixed(2)+'・'+r.n;
+    try{localStorage.setItem(KEY,String(f));}catch(e){}
+  }
+  function share(){
+    var f=parseFloat(el('sweet').value), r=R[Math.round(f*4)];
+    var txt='抹茶、甘いか苦いか分からなくて手が出ない問題を解決する「あまっちゃ／にがっちゃ」。甘さを0〜1で選べる。私の一杯は Float '+f.toFixed(2)+'・'+r.n+'。 #全人類UX改善';
+    var url='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://osakenpiro.github.io/amaccha-nigaccha/');
+    window.open(url,'_blank','noopener');
+  }
+  try{var saved=localStorage.getItem(KEY); if(saved!==null) el('sweet').value=saved;}catch(e){}
+  el('sweet').addEventListener('input',upd);
+  el('shareBtn').addEventListener('click',share);
+  upd();
+})();
+</script>
+</body>
+</html>
